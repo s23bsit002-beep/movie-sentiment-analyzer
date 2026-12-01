@@ -1,3 +1,4 @@
+
 import streamlit as st
 from transformers import pipeline
 
@@ -24,8 +25,17 @@ if st.button("Analyze Sentiment"):
     if review.strip():
         result = sentiment_model(review)[0]
 
+        label = result["label"]
+
+        if label == "LABEL_1":
+            sentiment = "POSITIVE"
+        elif label == "LABEL_0":
+            sentiment = "NEGATIVE"
+        else:
+            sentiment = label
+
         st.subheader("Model Prediction")
-        st.write("Sentiment:", result["label"])
+        st.write("Sentiment:", sentiment)
         st.write(
             "Confidence:",
             round(result["score"] * 100, 2),
